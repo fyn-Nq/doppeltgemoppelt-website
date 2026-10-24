@@ -38,7 +38,7 @@
     <link rel="icon" type="image/png" sizes="512x512" href="/icon-512.png">
 
     <!-- Theme Color -->
-    <meta name="theme-color" content="#4A8C5E">
+    <meta name="theme-color" content="#640D0D">
 
     <!-- Strukturierte Daten: PodcastSeries Schema -->
     <script type="application/ld+json">
@@ -77,8 +77,8 @@
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="style.css?v=81">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&family=Inter:wght@300;400;500;600&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css?v=82">
 </head>
 <body>
     <!-- Animated Background -->
@@ -133,17 +133,29 @@
         </div>
     </div>
 
-    <!-- Hero Section (Canva-Design: Duo-Foto, Titel oben rechts, Release + Badge unten links) -->
+    <!-- Startbereich: Seite 1 (Hero mit rotem Rahmen + Neon-Titel) verschmilzt beim
+         Scrollen in Seite 2 (Intro auf verblasstem Foto). Danach folgt die Leiste. -->
+    <div class="stage" id="stage">
     <header class="hero" id="hero">
-        <picture class="hero-photo">
-            <source media="(max-width: 900px)" type="image/webp" width="1155" height="1066"
-                    srcset="assets/hero-duo-mobile-770.webp 770w, assets/hero-duo-mobile-1155.webp 1155w"
-                    sizes="calc(100vw - 32px)">
-            <source type="image/webp" width="1588" height="1066"
-                    srcset="assets/hero-duo-1200.webp 1200w, assets/hero-duo-1588.webp 1588w"
-                    sizes="100vw">
-            <img src="assets/hero-duo-1588.jpg" alt="Leonie und Nica vor einer hellgrauen Kassettenwand" class="hero-bg-photo" width="1588" height="1066" fetchpriority="high">
-        </picture>
+        <!-- Foto + Titel: Desktop unsichtbarer Rahmen, Mobile = Foto-Karte mit Titel darauf -->
+        <div class="hero-media">
+            <picture class="hero-photo">
+                <source media="(max-width: 900px)" type="image/webp" width="1732" height="1600"
+                        srcset="assets/hero-duo-mobile-770.webp 770w, assets/hero-duo-mobile-1155.webp 1155w, assets/hero-duo-mobile-1600.webp 1600w"
+                        sizes="calc(100vw - 32px)">
+                <source type="image/webp" width="2382" height="1600"
+                        srcset="assets/hero-duo-1200.webp 1200w, assets/hero-duo-1600.webp 1600w, assets/hero-duo-2382.webp 2382w"
+                        sizes="100vw">
+                <img src="assets/hero-duo-1600.jpg" alt="Leonie und Nica vor einer hellgrauen Kassettenwand" class="hero-bg-photo" width="1600" height="1075" fetchpriority="high">
+            </picture>
+
+            <div class="hero-title-wrap">
+                <h1 class="hero-title-cover">
+                    <img src="assets/neon-title.svg" alt="Doppelt Gemoppelt" class="hero-neon" width="1790" height="788">
+                </h1>
+                <p class="hero-tagline">Der Podcast</p>
+            </div>
+        </div>
 
         <div class="hero-left-bottom">
             <p class="hero-release">Neue Folgen immer<br>montags um 8 Uhr</p>
@@ -170,17 +182,19 @@
                 </a>
             </div>
         </div>
-
-        <div class="hero-title-wrap">
-            <h1 class="hero-title-cover">
-                <span>DOPPELT</span>
-                <span>GEMOPPELT</span>
-            </h1>
-            <p class="hero-tagline">Der Podcast</p>
-        </div>
     </header>
 
-    <!-- Navigation (zwischen Hero und Content, wird beim Scrollen sticky) -->
+    <!-- Seite 2: Intro auf verblasstem Foto -->
+    <section class="intro" id="about">
+        <div class="intro-content">
+            <h2 class="intro-heading">Der Podcast</h2>
+            <p>Doppeltgemoppelt bewegt sich zwischen<br class="intro-br"> Information und pers&ouml;nlichen Schwenks.</p>
+            <p>Der Infotainment-Podcast der beiden<br class="intro-br"> Journalistinnen Leonie Beighton &amp; Nica Winter<br class="intro-br"> ist genau das Richtige f&uuml;r alle, die sich gerne<br class="intro-br"> berieseln lassen und dabei ganz nebenbei<br class="intro-br"> etwas Neues lernen.</p>
+        </div>
+    </section>
+    </div>
+
+    <!-- Navigation (unter Seite 2, wird beim Scrollen sticky) -->
     <nav class="nav" id="nav">
         <div class="nav-inner">
             <a href="#" class="nav-logo">
@@ -201,23 +215,6 @@
             </button>
         </div>
     </nav>
-
-
-    <!-- About Section (NEW Design - 2 column layout) -->
-    <section class="section about" id="about">
-        <div class="container">
-            <div class="about-layout">
-                <div class="about-text">
-                    <span class="section-tag">&Uuml;ber uns</span>
-                    <h2 class="about-heading">Der Podcast</h2>
-                    <p>Doppeltgemoppelt findet zwischen Faktenchecks, pers&ouml;nlichen Schwenks und v&ouml;llig durchgeknallten Motivationsspr&uuml;chen statt. Dieser Infotainment-Podcast von <strong>Leonie &amp; Nica</strong> ist genau der Richtige f&uuml;r euch, denn ihr k&ouml;nnt euch berieseln lassen und lernt dabei ganz unterbewusst etwas Neues.</p>
-                </div>
-                <div class="about-image">
-                    <img src="assets/cover.jpg" alt="Doppeltgemoppelt Podcast Cover mit Leonie und Nica" class="about-cover">
-                </div>
-            </div>
-        </div>
-    </section>
 
     <!-- Hosts Section (NEW Design) -->
     <section class="section hosts" id="hosts">
@@ -385,6 +382,6 @@
         </div>
     </footer>
 
-    <script src="script.js?v=16"></script>
+    <script src="script.js?v=17"></script>
 </body>
 </html>

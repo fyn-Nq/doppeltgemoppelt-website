@@ -12,28 +12,29 @@
 
 :root {
     --nav-h: 80px;
-    --primary: #3D7A50;
-    --primary-light: #2F6B42;
-    --primary-dark: #255536;
+    /* Weinrot aus dem Canva-Design (Rahmen/Schrift: #640D0D) */
+    --primary: #7E1F1A;
+    --primary-light: #640D0D;
+    --primary-dark: #4A0808;
     --accent: #C4972E;
     --accent-light: #A8801F;
-    --bg: #F0F2E8;
-    --bg-card: #F7FAF2;
-    --bg-card-hover: #EEF3E6;
-    --surface: #F2F6EA;
+    --bg: #F3ECE9;
+    --bg-card: #FCF8F6;
+    --bg-card-hover: #F6EEEB;
+    --surface: #F6EFEC;
     --text: #26241C;
     --text-muted: #5A564A;
     --text-dim: #8A8678;
     --border: rgba(38, 36, 28, 0.12);
     --border-hover: rgba(38, 36, 28, 0.22);
-    --gradient-primary: linear-gradient(135deg, #2F6B42, #4A8C5E, #6FBB84);
+    --gradient-primary: linear-gradient(135deg, #640D0D, #8E2A24, #B0524A);
     --gradient-warm: linear-gradient(135deg, #C4972E, #A8801F);
-    --gradient-card: linear-gradient(145deg, rgba(61, 122, 80, 0.06), rgba(90, 158, 106, 0.03));
+    --gradient-card: linear-gradient(145deg, rgba(100, 13, 13, 0.05), rgba(176, 82, 74, 0.03));
     --radius: 16px;
     --radius-sm: 10px;
     --radius-lg: 24px;
     --shadow: 0 4px 30px rgba(38, 36, 28, 0.1);
-    --shadow-glow: 0 8px 40px rgba(61, 122, 80, 0.15);
+    --shadow-glow: 0 8px 40px rgba(100, 13, 13, 0.13);
     --transition: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
@@ -57,6 +58,14 @@ body.nav-shrink {
     --nav-h: 58px;
 }
 
+/* Scroll-Sperre bei offenem Burger-Menü / Modal (script.js lockScroll).
+   Nur auf <html>: overflow auf body würde body zum Scroll-Container machen,
+   dann klebt die Leiste nicht mehr am Bildschirm und rutscht aus dem Bild. */
+html.scroll-locked {
+    overflow: hidden;
+    overscroll-behavior: none;
+}
+
 .container {
     max-width: 1200px;
     margin: 0 auto;
@@ -68,7 +77,9 @@ a {
     text-decoration: none;
 }
 
-/* --- Animated Background Blobs --- */
+/* --- Animated Background Blobs ---
+   Grundton wie im Canva-Design: Altrosa (oben links) -> Creme (unten rechts)
+   mit feinen diagonalen Lichtstreifen */
 .bg-blobs {
     position: fixed;
     top: 0;
@@ -80,6 +91,9 @@ a {
     pointer-events: none;
     width: 100%;
     max-width: 100vw;
+    background:
+        repeating-linear-gradient(125deg, rgba(255, 255, 255, 0) 0 34px, rgba(255, 255, 255, 0.16) 34px 37px, rgba(255, 255, 255, 0) 37px 71px),
+        linear-gradient(125deg, #DAC3C2 0%, #E6D6D3 28%, #F0E7E3 52%, #F7F3EE 76%, #F6F5EC 100%);
 }
 
 .blob {
@@ -93,17 +107,17 @@ a {
 .blob-1 {
     width: 600px;
     height: 600px;
-    background: #7CB88A;
+    background: #C99491;
     top: -200px;
     right: -100px;
     animation-delay: 0s;
-    opacity: 0.25;
+    opacity: 0.22;
 }
 
 .blob-2 {
     width: 500px;
     height: 500px;
-    background: #B8C88A;
+    background: #E2C2B4;
     bottom: -150px;
     left: -100px;
     animation-delay: -7s;
@@ -113,7 +127,7 @@ a {
 .blob-3 {
     width: 400px;
     height: 400px;
-    background: #E8C76A;
+    background: #EFD9B0;
     top: 50%;
     left: 50%;
     transform: translate(-50%, -50%);
@@ -140,7 +154,7 @@ a {
     align-items: center;
     padding: 0;
     transition: height 0.3s ease, background 0.3s ease, box-shadow 0.3s ease;
-    background: rgba(247, 250, 242, 0.95);
+    background: rgba(252, 248, 246, 0.95);
     backdrop-filter: blur(20px);
     -webkit-backdrop-filter: blur(20px);
     box-shadow: 0 2px 20px rgba(38, 36, 28, 0.05);
@@ -263,8 +277,10 @@ a {
     position: fixed;
     inset: 0;
     z-index: 999;
-    background: rgba(240, 242, 232, 0.98);
+    background: rgba(246, 239, 236, 0.98);
     backdrop-filter: blur(30px);
+    overscroll-behavior: contain;
+    touch-action: none;
     flex-direction: column;
     align-items: center;
     justify-content: center;
@@ -314,10 +330,7 @@ a {
     padding: 0;
     margin: 0;
     z-index: 1;
-    background:
-        radial-gradient(ellipse at 20% 100%, rgba(106, 184, 122, 0.35), transparent 60%),
-        radial-gradient(ellipse at 100% 20%, rgba(180, 200, 120, 0.3), transparent 60%),
-        linear-gradient(135deg, #B8D8B0 0%, #C8DEB0 35%, #D6E0B8 65%, #B8C898 100%);
+    background: linear-gradient(135deg, #CDB2B0 0%, #E3D2CE 50%, #EFE6E1 100%);
 }
 
 .hero-bg-photo {
@@ -372,27 +385,29 @@ a {
     animation: fadeInUp 0.8s ease 0.3s both;
 }
 
-.hero-title-cover {
-    font-family: 'Poppins', sans-serif;
-    font-size: clamp(3.5rem, 7vw, 6.5rem);
-    font-weight: 800;
-    line-height: 0.92;
-    letter-spacing: -2px;
-    margin: 0 0 10px 0;
-    color: #1f4a2c;
-    text-shadow: 0 2px 18px rgba(255, 255, 255, 0.55), 0 1px 3px rgba(255, 255, 255, 0.7);
+/* Foto + Titel teilen sich auf Mobile eine Karte; auf Desktop unsichtbar */
+.hero-media {
+    display: contents;
 }
 
-.hero-title-cover span {
+/* Titel = Neon-Schriftzug aus dem Canva-Design (SVG, Leuchten per SVG-Filter) */
+.hero-title-cover {
+    margin: 0;
+    line-height: 0;
+}
+
+.hero-neon {
     display: block;
+    width: 100%;
+    height: auto;
 }
 
 .hero-tagline {
-    color: #1a1a14;
-    font-family: 'Poppins', sans-serif;
+    color: var(--primary-light);
+    font-family: 'Playfair Display', Georgia, serif;
     font-size: clamp(1.3rem, 2.2vw, 1.9rem);
-    font-weight: 600;
-    letter-spacing: 0.5px;
+    font-weight: 700;
+    letter-spacing: 0.2px;
     margin-top: 8px;
 }
 
@@ -406,30 +421,30 @@ a {
     border-radius: 14px;
     box-shadow: 0 4px 18px rgba(38, 36, 28, 0.1);
     width: fit-content;
-    border: 1px solid rgba(74, 140, 94, 0.12);
+    border: 1px solid rgba(100, 13, 13, 0.12);
 }
 
-/* Spotify button in hero - matches stats badge style (white pill with green text) */
+/* Spotify button in hero - matches stats badge style (white pill with red text) */
 .hero-spotify-btn {
     display: inline-flex;
     align-items: center;
     gap: 8px;
     padding: 10px 18px;
     background: #FFFFFF;
-    color: #2F6B42;
+    color: var(--primary-light);
     font-family: 'Poppins', sans-serif;
     font-size: 0.9rem;
     font-weight: 600;
     border-radius: 12px;
     text-decoration: none;
     box-shadow: 0 4px 18px rgba(38, 36, 28, 0.1);
-    border: 1px solid rgba(74, 140, 94, 0.15);
+    border: 1px solid rgba(100, 13, 13, 0.15);
     transition: all 0.3s ease;
     white-space: nowrap;
 }
 
 .hero-spotify-btn:hover {
-    background: #F7FAF2;
+    background: #FCF6F4;
     transform: translateY(-2px);
     box-shadow: 0 8px 25px rgba(38, 36, 28, 0.15);
 }
@@ -460,7 +475,7 @@ a {
     left: 0;
     width: 100%;
     height: 44px;
-    background: linear-gradient(to bottom, transparent, #4A8C5E, #6AB87A);
+    background: linear-gradient(to bottom, transparent, #8E2A24, #B0524A);
     animation: scrollDown 2s ease-in-out infinite;
 }
 
@@ -503,7 +518,7 @@ a {
 }
 
 .stat-clickable:hover {
-    background: rgba(74, 140, 94, 0.12);
+    background: rgba(100, 13, 13, 0.08);
 }
 
 .stat-divider {
@@ -569,12 +584,49 @@ a {
 }
 
 /* ========================================
-   HERO DESKTOP (>900px) — Layout nach Canva-Vorlage
-   Duo-Foto ohne Overlay, Titel oben rechts, unten links
-   Release-Text + Badge (Stats + grüner Spotify-Button).
-   Nur Desktop: Mobile (<=900px) bleibt davon unberührt.
+   VERSCHMELZEN Seite 1 -> Seite 2 (PC + Handy)
+   Seite 1 klebt (top = --hero-stick, negativ wenn sie höher als der Bildschirm ist),
+   Seite 2 schiebt sich darüber. script.js setzt --merge von 0 bis 1.
+   Seite-1-Inhalte sind weg (bei ~28%), bevor der Text von Seite 2 ins Bild
+   kommt → nie zwei Textebenen übereinander.
+   ======================================== */
+.stage .hero {
+    position: sticky;
+    top: var(--hero-stick, 0px);
+}
+
+/* Heller Schleier: macht aus Seite 1 das verblasste Bild von Seite 2 */
+.hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    background: rgba(244, 242, 241, 0.86);
+    opacity: min(1, calc(var(--merge, 0) * 1.6));
+    pointer-events: none;
+}
+
+/* auf den Kindern, weil die Einblend-Animation der Container ihre opacity festhält */
+.hero-title-wrap > *,
+.hero-left-bottom > * {
+    opacity: calc(1 - var(--merge, 0) * 3.5);
+}
+
+/* ========================================
+   HERO DESKTOP (>900px) — Layout nach Canva-Vorlage (rot)
+   Seite 1: Duo-Foto mit rotem Rahmen, Neon-Titel oben rechts,
+   unten links Release-Text + Badge. Beim Scrollen klebt Seite 1,
+   Seite 2 (Intro) schiebt sich darüber und das Foto verblasst
+   stufenlos (--merge 0..1 wird von script.js gesetzt).
+   Nur Desktop: Mobile (<=900px) hat ein eigenes Layout.
    ======================================== */
 @media (min-width: 901px) {
+    .hero {
+        height: 100vh;
+        height: 100svh;
+        min-height: 580px;
+    }
+
     /* Bildausschnitt: sichtbar ist Quellbild-Höhe 31–861px (Köpfe bis Stiefel).
        Box = 1066/830 = 128.4% der Hero-Höhe, um 31/830 = 3.7% nach oben versetzt.
        Auf sehr breiten Screens greift object-fit (volle Bildbreite, oben verankert). */
@@ -585,26 +637,29 @@ a {
         object-position: 50% 0;
     }
 
-    .hero-title-wrap {
-        top: 18%;
-        right: 1.6vw;
-        bottom: auto;
+    /* Roter Rahmen wie im Canva-Design (blendet im ersten Drittel des Scrollens aus) */
+    .hero::after {
+        content: '';
+        position: absolute;
+        inset: 0;
+        z-index: 4;
+        border: clamp(8px, 0.8vw, 14px) solid var(--primary-light);
+        opacity: calc(1 - var(--merge, 0) * 2.5);
+        pointer-events: none;
     }
-    .hero-title-cover {
-        font-size: clamp(3rem, 6vw, 7.5rem);
-        font-weight: 700;
-        line-height: 0.98;
-        letter-spacing: -0.5px;
-        color: #476C37;
-        text-shadow: none;
-        margin: 0;
+
+    /* Neon-Titel: Röhren = 91.8% der SVG-Breite → 42vw ergibt 38.5vw Schrift wie im Mockup.
+       Röhren-Oberkante bei 14.5% der Höhe (SVG hat 10% Leucht-Rand oben). */
+    .hero-title-wrap {
+        top: calc(14.5% - 1.85vw);
+        right: 0.3vw;
+        bottom: auto;
+        width: 42vw;
     }
     .hero-tagline {
-        color: #111;
-        font-size: clamp(1.1rem, 1.85vw, 2rem);
-        font-weight: 700;
-        letter-spacing: 0;
-        margin-top: 0.75em;
+        font-size: clamp(1rem, 1.68vw, 1.9rem);
+        line-height: 1.2;
+        margin: -0.7vw 2.3vw 0 0;
     }
 
     .hero-left-bottom {
@@ -652,7 +707,7 @@ a {
     }
     .hero-badge .stat-number {
         font-size: 1.2rem;
-        background: linear-gradient(135deg, #255536, #3D7A50);
+        background: linear-gradient(135deg, #4A0808, #7E1F1A);
         -webkit-background-clip: text;
         background-clip: text;
     }
@@ -668,19 +723,67 @@ a {
         height: 26px;
         background: rgba(38, 36, 28, 0.2);
     }
-    /* gedecktes Grün statt leuchtendem Verlauf, kein Glow */
+    /* gedecktes Weinrot, kein Glow */
     .hero-spotify-btn {
         padding: 10px 16px;
         font-size: 0.82rem;
-        background: rgba(47, 107, 66, 0.88);
+        background: rgba(100, 13, 13, 0.88);
         color: #FFFFFF;
         border: none;
         box-shadow: none;
     }
     .hero-spotify-btn:hover {
-        background: rgba(37, 85, 54, 0.95);
+        background: rgba(74, 8, 8, 0.95);
         box-shadow: 0 4px 12px rgba(38, 36, 28, 0.15);
     }
+
+    /* Seite 2: transparent über dem klebenden, verblassenden Foto */
+    .intro {
+        min-height: calc(100vh - 80px);
+        min-height: calc(100svh - 80px);
+        padding: 10vh 24px 8vh;
+    }
+}
+
+/* ========================================
+   SEITE 2 — Intro (neuer Über-uns-Text, Weinrot)
+   ======================================== */
+.stage {
+    position: relative;
+}
+
+.intro {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    scroll-margin-top: var(--nav-h);
+}
+
+.intro-content {
+    max-width: 1100px;
+    color: var(--primary-light);
+}
+
+/* Größen wie im Mockup; min(..vh) verhindert Überlauf auf sehr breiten, flachen Screens */
+.intro-heading {
+    font-family: 'Poppins', sans-serif;
+    font-size: clamp(2rem, min(3vw, 5vh), 3.4rem);
+    font-weight: 700;
+    line-height: 1.15;
+    margin-bottom: 0.15em;
+}
+
+.intro-content p {
+    font-size: clamp(1.2rem, min(2.95vw, 4.9vh), 3rem);
+    line-height: 1.42;
+    margin-bottom: 1em;
+}
+
+.intro-content p:last-child {
+    margin-bottom: 0;
 }
 
 /* Buttons */
@@ -701,12 +804,12 @@ a {
 .btn-primary {
     background: var(--gradient-primary);
     color: white;
-    box-shadow: 0 4px 20px rgba(90, 122, 90, 0.3);
+    box-shadow: 0 4px 20px rgba(100, 13, 13, 0.25);
 }
 
 .btn-primary:hover {
     transform: translateY(-2px);
-    box-shadow: 0 8px 30px rgba(90, 122, 90, 0.45);
+    box-shadow: 0 8px 30px rgba(100, 13, 13, 0.35);
 }
 
 .btn-secondary {
@@ -826,67 +929,6 @@ a {
     line-height: 1.15;
 }
 
-/* --- About Section (NEW 2-Column Layout) --- */
-.about-layout {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 80px;
-    align-items: center;
-}
-
-.about-text .section-tag {
-    margin-bottom: 16px;
-}
-
-.about-heading {
-    font-family: 'Poppins', sans-serif;
-    font-size: clamp(2.4rem, 4.8vw, 3.6rem);
-    font-weight: 700;
-    letter-spacing: -1px;
-    line-height: 1.1;
-    margin-bottom: 24px;
-    color: var(--text);
-}
-
-.about-text p {
-    color: var(--text-muted);
-    font-size: clamp(1.15rem, 1.25vw, 1.3rem);
-    line-height: 1.75;
-}
-
-.about-text strong {
-    color: var(--text);
-    font-weight: 700;
-}
-
-.about-image {
-    display: flex;
-    justify-content: center;
-}
-
-.about-cover {
-    width: 100%;
-    max-width: 420px;
-    aspect-ratio: 1 / 1;
-    object-fit: cover;
-    border-radius: var(--radius-lg);
-    box-shadow: 0 20px 60px rgba(38, 36, 28, 0.15);
-}
-
-@media (max-width: 900px) {
-    .about-layout {
-        grid-template-columns: 1fr;
-        gap: 40px;
-        text-align: center;
-    }
-    .about-image {
-        order: -1;
-    }
-    .about-cover {
-        max-width: 340px;
-    }
-}
-
 /* --- Hosts Themes Paragraph (under host cards) --- */
 .hosts-themes {
     max-width: 800px;
@@ -953,7 +995,7 @@ a {
     font-weight: 700;
     font-size: 1rem;
     color: var(--text-dim);
-    background: rgba(90, 122, 90, 0.05);
+    background: rgba(100, 13, 13, 0.04);
     border-right: 1px solid var(--border);
     flex-shrink: 0;
 }
@@ -980,8 +1022,8 @@ a {
     font-weight: 700;
     padding: 3px 10px;
     border-radius: 100px;
-    background: rgba(61, 122, 80, 0.15);
-    color: #2F6B42;
+    background: rgba(100, 13, 13, 0.1);
+    color: var(--primary-light);
     text-transform: uppercase;
     letter-spacing: 0.5px;
 }
@@ -1199,7 +1241,7 @@ a {
     width: 56px;
     height: 56px;
     border-radius: 14px;
-    background: rgba(74, 140, 94, 0.15);
+    background: rgba(100, 13, 13, 0.1);
     display: flex;
     align-items: center;
     justify-content: center;
@@ -1255,7 +1297,7 @@ a {
     width: 500px;
     height: 500px;
     border-radius: 50%;
-    background: radial-gradient(circle, rgba(90, 122, 90, 0.08), transparent);
+    background: radial-gradient(circle, rgba(100, 13, 13, 0.06), transparent);
     pointer-events: none;
 }
 
@@ -1738,81 +1780,81 @@ body:has(.modal-overlay.active) .bg-blobs {
         height: 40px;
     }
 
-    /* --- HERO: neues Mobile-Layout (Bild oben, Text drunter, gestapelt) --- */
+    /* --- HERO Mobile = Startbild: füllt den ganzen ersten Bildschirm.
+       Foto-Karte (roter Rahmen) mit Neon-Titel darauf, darunter Spotify + Stats + Release.
+       Seite 2 kommt erst durchs Scrollen (Verschmelzen wie am PC, s.o.). --- */
     .hero {
-        position: relative;
         height: auto;
-        min-height: calc(100dvh - 80px);
+        min-height: 100vh;
+        min-height: 100svh;
         max-height: none;
-        padding: 0 0 24px;
+        padding: 28px 0 32px;
         overflow: hidden;
         display: flex;
         flex-direction: column;
+        justify-content: center;
     }
 
-    /* Bild oben mit grünem Rahmen — eigener Mobile-Ausschnitt (picture/source),
-       volle Höhe ohne Beschnitt: beide sind komplett zu sehen */
-    .hero-photo {
-        display: contents;
-    }
-    .hero-bg-photo {
+    /* Foto-Karte: volle Breite; auf Tablet/Querformat max. ~45% Screenhöhe —
+       dann wird sie verkleinert (1.083 = Seitenverhältnis), nie beschnitten */
+    .hero-media {
+        display: block;
         position: relative;
-        top: 0;
-        left: 50%;
-        transform: translateX(-50%);
-        /* volle Breite; auf Tablet/Querformat max. ~45% Screenhöhe —
-           dann wird das Bild verkleinert (1.083 = Seitenverhältnis), nie beschnitten */
         width: min(calc(100% - 32px), calc(min(45vh, 420px) * 1.083));
         width: min(calc(100% - 32px), calc(min(45svh, 420px) * 1.083));
-        height: auto;
-        max-width: 100%;
-        aspect-ratio: auto 1155 / 1066;
-        max-height: none;
-        object-fit: cover;
-        object-position: center;
-        margin-top: 36px;
+        margin: 0 auto;
         border-radius: 16px;
-        border: 2px solid rgba(47, 107, 66, 0.6);
-        box-shadow: 0 8px 24px rgba(38, 56, 28, 0.15);
-        opacity: 1;
-        z-index: 0;
+        border: 3px solid var(--primary-light);
+        box-shadow: 0 8px 24px rgba(60, 20, 20, 0.18);
+        overflow: hidden;
+        /* blendet beim Verschmelzen ganz aus → am Ende nur noch Seite 2 sichtbar */
+        opacity: calc(1 - var(--merge, 0) * 1.25);
     }
-
-    /* Title (Desktop oben rechts) wird auf Mobile mittig unter dem Bild platziert */
-    .hero-title-wrap {
-        position: relative;
-        right: auto;
-        bottom: auto;
-        left: 0;
-        text-align: center;
-        padding: 0 24px;
-        margin-top: 24px;
-        margin-bottom: 0;
-        z-index: 2;
-        max-width: 100%;
-    }
-    .hero-title-cover {
-        text-align: center;
-        font-size: clamp(2.6rem, 12vw, 4.4rem);
-        text-shadow: none;
-        color: #2F6B42;
-        line-height: 0.95;
-        margin-bottom: 4px;
-    }
-    .hero-title-cover span {
+    .hero-photo {
         display: block;
     }
-    .hero-tagline {
-        text-align: center;
-        font-size: clamp(1.1rem, 4vw, 1.4rem);
+    .hero-bg-photo {
+        position: static;
+        display: block;
+        width: 100%;
+        height: auto;
+        aspect-ratio: auto 1732 / 1600;
+        object-fit: cover;
+        object-position: center;
+        border: none;
+        border-radius: 0;
+        box-shadow: none;
+    }
+
+    /* Neon-Titel oben rechts auf der Wand (dort ist das Foto frei) */
+    .hero-title-wrap {
+        position: absolute;
+        top: 4%;
+        right: 2%;
+        bottom: auto;
+        left: auto;
+        width: 58%;
+        padding: 0;
         margin: 0;
+        text-align: right;
+        z-index: 2;
+    }
+    .hero-tagline {
+        text-align: right;
+        font-size: clamp(0.95rem, 4.3vw, 1.5rem);
+        line-height: 1.2;
+        margin: -2% 3.6% 0 0;
     }
 
     /* Spotify-Button + Stats + Release-Text direkt unter dem Bild.
        Im HTML stecken Stats + Button im Desktop-Badge; hier wird der Badge
-       aufgelöst und die bisherige Mobile-Reihenfolge per order wiederhergestellt. */
+       aufgelöst und die Mobile-Reihenfolge per order hergestellt. */
     .hero-badge {
         display: contents;
+    }
+    /* display: contents hat keine eigene opacity → Kinder direkt ausblenden */
+    .hero-badge > * {
+        opacity: calc(1 - var(--merge, 0) * 3.5);
     }
     .hero-spotify-btn { order: 1; }
     .hero-stats { order: 2; }
@@ -1843,16 +1885,34 @@ body:has(.modal-overlay.active) .bg-blobs {
         margin: 4px 0 0;
     }
 
-    /* --- About-Section: Bild oben über Text --- */
-    .about-cover {
-        max-width: 260px;
-        width: 80%;
+    /* --- Seite 2 (Intro) Mobile: ganze Seite auf verblasstem Foto, Leiste danach unten.
+       Hintergrund im ::before mit weicher Oberkante → verschmilzt mit Seite 1 statt harter Linie --- */
+    .intro {
+        min-height: calc(100vh - 80px);
+        min-height: calc(100svh - 80px);
+        padding: 72px 24px 56px;
+        isolation: isolate;
     }
-    .about-heading {
-        font-size: clamp(2rem, 7vw, 2.6rem);
+    .intro::before {
+        content: '';
+        position: absolute;
+        inset: 0;
+        z-index: -1;
+        background:
+            linear-gradient(rgba(244, 242, 241, 0.86), rgba(244, 242, 241, 0.86)),
+            url("assets/hero-duo-mobile-770.webp") center 25% / cover no-repeat;
+        -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 140px);
+        mask-image: linear-gradient(to bottom, transparent 0, #000 140px);
     }
-    .about-text p {
-        font-size: clamp(1rem, 3.6vw, 1.15rem);
+    .intro-br {
+        display: none;
+    }
+    .intro-heading {
+        font-size: clamp(1.8rem, 7vw, 2.4rem);
+    }
+    .intro-content p {
+        font-size: clamp(1.05rem, 4.3vw, 1.3rem);
+        line-height: 1.55;
     }
 
     /* --- Section-Headers zentriert + kleiner --- */
@@ -1943,14 +2003,5 @@ body:has(.modal-overlay.active) .bg-blobs {
     .episode-meta {
         flex-wrap: wrap;
         gap: 6px;
-    }
-}
-
-/* --- iOS Safari fix: 100dvh fallback wenn nicht supported --- */
-@supports not (height: 100dvh) {
-    @media (max-width: 900px) {
-        .hero {
-            height: 100vh;
-        }
     }
 }

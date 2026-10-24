@@ -21,11 +21,12 @@ document.addEventListener('DOMContentLoaded', () => {
     loadEpisodes();
 
     // --- Navigation Scroll Effect ---
+    // Die Leiste sitzt unter dem Startbereich (Hero + Intro) und klebt ab dort oben
     const nav = document.getElementById('nav');
+    const stage = document.getElementById('stage');
 
-    const heroEl = document.getElementById('hero');
     const handleScroll = () => {
-        const threshold = heroEl ? Math.max(0, heroEl.offsetHeight - 40) : 60;
+        const threshold = stage ? Math.max(0, stage.offsetTop + stage.offsetHeight - 40) : 60;
         if (window.scrollY >= threshold) {
             nav.classList.add('scrolled');
             document.body.classList.add('nav-shrink');
@@ -34,26 +35,54 @@ document.addEventListener('DOMContentLoaded', () => {
             document.body.classList.remove('nav-shrink');
         }
     };
-    window.addEventListener('scroll', handleScroll, { passive: true });
-    window.addEventListener('resize', handleScroll, { passive: true });
+
+    // Verschmelzen (PC + Handy): Seite 1 klebt, Seite 2 schiebt sich darueber.
+    // --hero-stick: ist Seite 1 hoeher als der Bildschirm (kleine Handys), klebt sie erst,
+    //   wenn ihr unteres Ende erreicht ist -> nichts von Seite 1 wird verdeckt.
+    // --merge: 0 = Seite 1, 1 = Seite 2 komplett oben, Leiste unten im Bild.
+    const hero = document.getElementById('hero');
+    let mergeFrame = 0;
+    const updateMerge = () => {
+        mergeFrame = 0;
+        if (!stage || !hero) return;
+        const viewH = window.innerHeight;
+        const heroH = hero.offsetHeight;
+        const overflow = Math.max(0, heroH - viewH);
+        const progress = Math.min(1, Math.max(0, (window.scrollY - overflow) / Math.max(1, Math.min(heroH, viewH))));
+        stage.style.setProperty('--hero-stick', `${-overflow}px`);
+        stage.style.setProperty('--merge', progress.toFixed(3));
+    };
+    const onScroll = () => {
+        handleScroll();
+        if (!mergeFrame) mergeFrame = requestAnimationFrame(updateMerge);
+    };
+    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', onScroll, { passive: true });
+    window.addEventListener('load', onScroll);
     handleScroll();
+    updateMerge(); // sofort, damit auch ein Neuladen mitten im Scrollen gleich stimmt
 
     // --- Mobile Menu Toggle ---
     const navToggle = document.getElementById('navToggle');
     const mobileMenu = document.getElementById('mobileMenu');
 
+    const setMenuOpen = (open) => {
+        navToggle.classList.toggle('active', open);
+        mobileMenu.classList.toggle('active', open);
+        if (open) lockScroll(true); else unlockScroll();
+    };
+
     navToggle.addEventListener('click', () => {
-        navToggle.classList.toggle('active');
-        mobileMenu.classList.toggle('active');
-        document.body.style.overflow = mobileMenu.classList.contains('active') ? 'hidden' : '';
+        setMenuOpen(!mobileMenu.classList.contains('active'));
     });
 
     document.querySelectorAll('.mobile-link').forEach(link => {
-        link.addEventListener('click', () => {
-            navToggle.classList.remove('active');
-            mobileMenu.classList.remove('active');
-            document.body.style.overflow = '';
-        });
+        link.addEventListener('click', () => setMenuOpen(false));
+    });
+
+    // Menue gibt es nur bis 768px: beim Vergroessern schliessen, sonst bliebe die Sperre aktiv
+    window.matchMedia('(min-width: 769px)').addEventListener('change', (e) => {
+        if (e.matches && mobileMenu.classList.contains('active')) setMenuOpen(false);
     });
 
     // --- Modal ---
@@ -98,6 +127,26 @@ document.addEventListener('DOMContentLoaded', () => {
 });
 
 // --- Modal System ---
+// --- Scroll-Sperre fuer Menue und Modal ---
+// Die Sperre muss auf <html> sitzen: body allein reicht nicht, weil html overflow-x: clip
+// hat und das Scrollen sonst weiterlaeuft (Leiste wanderte im offenen Burger-Menue).
+// touchmove wird zusaetzlich geblockt, damit auch aeltere iPhones nicht dahinter scrollen.
+const preventTouchScroll = (e) => {
+    const modal = e.target.closest ? e.target.closest('.modal') : null;
+    if (modal && modal.scrollHeight > modal.clientHeight) return; // langer Modal-Inhalt darf scrollen
+    e.preventDefault();
+};
+
+function lockScroll(blockTouch) {
+    document.documentElement.classList.add('scroll-locked');
+    if (blockTouch) document.addEventListener('touchmove', preventTouchScroll, { passive: false });
+}
+
+function unlockScroll() {
+    document.documentElement.classList.remove('scroll-locked');
+    document.removeEventListener('touchmove', preventTouchScroll, { passive: false });
+}
+
 function initModal() {
     const modal = document.getElementById('listenModal');
     const closeBtn = document.getElementById('modalClose');
@@ -137,7 +186,7 @@ function openModal(episodeTitle, episodeNum) {
     h2Link.href = H2_RADIO_BASE + '/?s=doppelt+gemoppelt+';
 
     modal.classList.add('active');
-    document.body.style.overflow = 'hidden';
+    lockScroll(true);
 }
 
 window.openReviewModal = function() {
@@ -155,13 +204,13 @@ window.openReviewModal = function() {
     reviewSection.style.display = '';
 
     modal.classList.add('active');
-    document.body.style.overflow = 'hidden';
+    lockScroll(true);
 }
 
 function closeModal() {
     const modal = document.getElementById('listenModal');
     modal.classList.remove('active');
-    document.body.style.overflow = '';
+    unlockScroll();
 }
 
 // --- Episode Loader ---
@@ -625,7 +674,7 @@ function detectTag(title, description) {
 
 function initScrollReveal() {
     const revealElements = document.querySelectorAll(
-        '.about-card, .episode-card, .host-card, .listen-card, .section-header'
+        '.intro-content, .episode-card, .host-card, .listen-card, .section-header'
     );
 
     revealElements.forEach(el => el.classList.add('reveal'));
