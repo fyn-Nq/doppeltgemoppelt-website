@@ -755,6 +755,11 @@ a {
     position: relative;
 }
 
+/* Rahmen-Element nur fürs Handy (s. Mobile-Layout); am PC kommt der Rahmen vom Hero */
+.stage-frame {
+    display: none;
+}
+
 .intro {
     position: relative;
     z-index: 2;
@@ -1787,12 +1792,11 @@ body:has(.modal-overlay.active) .bg-blobs {
        roter Rahmen um den Bildschirm. Foto randlos über die volle Breite (nie beschnitten)
        mit Neon-Titel darauf, darunter eine Box (Stats + Spotify) und der Release-Text.
        Seite 2 kommt erst durchs Scrollen (Verschmelzen wie am PC, s.o.). --- */
+    /* Feste Höhe (svh, nicht dvh): sonst springt alles, wenn die Adressleiste einklappt */
     .hero {
         height: auto;
         min-height: 100vh;
         min-height: 100svh;
-        /* dvh folgt der Adressleiste → Rahmen-Unterkante sitzt immer am Bildschirmrand */
-        min-height: 100dvh;
         max-height: none;
         padding: 0 0 20px;
         overflow: hidden;
@@ -1802,30 +1806,38 @@ body:has(.modal-overlay.active) .bg-blobs {
         background: none;
     }
 
-    /* Roter Rahmen wie am PC (schmaler); bleibt auch auf Seite 2 */
+    /* Rahmen kommt auf dem Handy von .stage-frame (s.u.), nicht vom Hero */
     .hero::after {
-        content: '';
-        position: absolute;
+        content: none;
+    }
+
+    /* Roter Rahmen (bleibt auch auf Seite 2): fest am Bildschirm, folgt also ohne Skript
+       und ohne Ruckeln der Adressleiste. clip-path auf .stage zeigt ihn nur im Startbereich;
+       Ober- und Unterkante von .stage schließen ihn, wenn die Leiste ins Bild kommt. */
+    .stage {
+        clip-path: inset(0);
+    }
+    .stage-frame {
+        display: block;
+        position: fixed;
         inset: 0;
-        z-index: 4;
+        z-index: 3;
         border: 6px solid var(--primary-light);
         pointer-events: none;
     }
-
-    /* Seite 2: verblasstes Foto bildschirmfüllend. Liegt im Hero, damit der Rahmen
-       darüber bleibt; blendet erst ein, wenn das Foto von Seite 1 weg ist (kein Doppelbild) */
-    .hero::before {
-        background:
-            linear-gradient(rgba(244, 242, 241, 0.6), rgba(244, 242, 241, 0.6)),
-            url("assets/hero-duo-mobile-1155.webp") 30% center / cover no-repeat;
-        background:
-            linear-gradient(rgba(244, 242, 241, 0.6), rgba(244, 242, 241, 0.6)),
-            -webkit-image-set(url("assets/hero-duo-mobile-1155.webp") 1x, url("assets/hero-duo-mobile-1600.webp") 2x) 30% center / cover no-repeat;
-        background:
-            linear-gradient(rgba(244, 242, 241, 0.6), rgba(244, 242, 241, 0.6)),
-            image-set(url("assets/hero-duo-mobile-1155.webp") 1x, url("assets/hero-duo-mobile-1600.webp") 2x) 30% center / cover no-repeat;
-        opacity: clamp(0, (var(--merge, 0) - 0.2) * 2.5, 1);
+    .stage::before,
+    .stage::after {
+        content: '';
+        position: absolute;
+        left: 0;
+        right: 0;
+        height: 6px;
+        z-index: 3;
+        background: var(--primary-light);
+        pointer-events: none;
     }
+    .stage::before { top: 0; }
+    .stage::after { bottom: 0; }
 
     /* Foto randlos über die volle Breite; nur auf flachen Screens (Querformat) schmaler,
        damit noch Platz für die Box bleibt (1.083 = Seitenverhältnis), nie beschnitten */
@@ -1836,8 +1848,8 @@ body:has(.modal-overlay.active) .bg-blobs {
         width: min(100%, calc(70svh * 1.083));
         margin: 0 auto;
         overflow: hidden;
-        /* blendet beim Verschmelzen schnell aus → am Ende nur noch Seite 2 sichtbar */
-        opacity: calc(1 - var(--merge, 0) * 4);
+        /* blendet beim Verschmelzen ganz aus → am Ende nur noch Seite 2 sichtbar */
+        opacity: calc(1 - var(--merge, 0) * 1.25);
     }
     .hero-photo {
         display: block;
@@ -1947,13 +1959,31 @@ body:has(.modal-overlay.active) .bg-blobs {
         margin: 0;
     }
 
-    /* --- Seite 2 (Intro) Mobile: transparent wie am PC — das verblasste Foto
-       liegt im klebenden Hero (::before), der Rahmen bleibt darüber, Leiste danach unten --- */
+    /* --- Seite 2 (Intro) Mobile: ganze Seite auf verblasstem Foto, schiebt sich beim
+       Scrollen direkt mit dem Finger über Seite 1 (kein Skript), Leiste danach unten.
+       Hintergrund im ::before mit weicher Oberkante → verschmilzt mit Seite 1 statt harter Linie --- */
     .intro {
         min-height: calc(100vh - 80px);
         min-height: calc(100svh - 80px);
-        min-height: calc(100dvh - 80px);
         padding: 72px 24px 56px;
+        isolation: isolate;
+    }
+    .intro::before {
+        content: '';
+        position: absolute;
+        inset: 0;
+        z-index: -1;
+        background:
+            linear-gradient(rgba(244, 242, 241, 0.6), rgba(244, 242, 241, 0.6)),
+            url("assets/hero-duo-mobile-1155.webp") 30% center / cover no-repeat;
+        background:
+            linear-gradient(rgba(244, 242, 241, 0.6), rgba(244, 242, 241, 0.6)),
+            -webkit-image-set(url("assets/hero-duo-mobile-1155.webp") 1x, url("assets/hero-duo-mobile-1600.webp") 2x) 30% center / cover no-repeat;
+        background:
+            linear-gradient(rgba(244, 242, 241, 0.6), rgba(244, 242, 241, 0.6)),
+            image-set(url("assets/hero-duo-mobile-1155.webp") 1x, url("assets/hero-duo-mobile-1600.webp") 2x) 30% center / cover no-repeat;
+        -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 100px);
+        mask-image: linear-gradient(to bottom, transparent 0, #000 100px);
     }
     .intro-br {
         display: none;
