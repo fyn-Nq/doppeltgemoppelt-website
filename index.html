@@ -78,7 +78,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&family=Inter:wght@300;400;500;600&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="style.css?v=82">
+    <link rel="stylesheet" href="style.css?v=83">
 </head>
 <body>
     <!-- Animated Background -->
@@ -137,12 +137,12 @@
          Scrollen in Seite 2 (Intro auf verblasstem Foto). Danach folgt die Leiste. -->
     <div class="stage" id="stage">
     <header class="hero" id="hero">
-        <!-- Foto + Titel: Desktop unsichtbarer Rahmen, Mobile = Foto-Karte mit Titel darauf -->
+        <!-- Foto + Titel: Desktop unsichtbarer Rahmen, Mobile = randloses Foto mit Titel darauf -->
         <div class="hero-media">
             <picture class="hero-photo">
                 <source media="(max-width: 900px)" type="image/webp" width="1732" height="1600"
                         srcset="assets/hero-duo-mobile-770.webp 770w, assets/hero-duo-mobile-1155.webp 1155w, assets/hero-duo-mobile-1600.webp 1600w"
-                        sizes="calc(100vw - 32px)">
+                        sizes="100vw">
                 <source type="image/webp" width="2382" height="1600"
                         srcset="assets/hero-duo-1200.webp 1200w, assets/hero-duo-1600.webp 1600w, assets/hero-duo-2382.webp 2382w"
                         sizes="100vw">
@@ -227,8 +227,8 @@
                 <div class="host-card">
                     <div class="host-avatar">
                         <picture>
-                            <source type="image/webp" srcset="assets/host-nica-256.webp 256w, assets/host-nica-384.webp 384w, assets/host-nica-512.webp 512w" sizes="124px">
-                            <img src="assets/host-nica-512.jpg" alt="Nica" class="host-photo" width="124" height="124" loading="lazy" decoding="async">
+                            <source type="image/webp" srcset="assets/host-nica-256.webp 256w, assets/host-nica-384.webp 384w, assets/host-nica-512.webp 512w" sizes="170px">
+                            <img src="assets/host-nica-512.jpg" alt="Nica" class="host-photo" width="170" height="170" loading="lazy" decoding="async">
                         </picture>
                     </div>
                     <h3>Nica</h3>
@@ -238,8 +238,8 @@
                 <div class="host-card">
                     <div class="host-avatar">
                         <picture>
-                            <source type="image/webp" srcset="assets/host-leonie-256.webp 256w, assets/host-leonie-384.webp 384w, assets/host-leonie-512.webp 512w" sizes="124px">
-                            <img src="assets/host-leonie-512.jpg" alt="Leonie" class="host-photo" width="124" height="124" loading="lazy" decoding="async">
+                            <source type="image/webp" srcset="assets/host-leonie-256.webp 256w, assets/host-leonie-384.webp 384w, assets/host-leonie-512.webp 512w" sizes="170px">
+                            <img src="assets/host-leonie-512.jpg" alt="Leonie" class="host-photo" width="170" height="170" loading="lazy" decoding="async">
                         </picture>
                     </div>
                     <h3>Leonie</h3>
