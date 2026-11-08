@@ -78,7 +78,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&family=Inter:wght@300;400;500;600&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="style.css?v=84">
+    <link rel="stylesheet" href="style.css?v=85">
 </head>
 <body>
     <!-- Animated Background -->
@@ -120,7 +120,7 @@
                 </a>
             </div>
             <!-- Review options (hidden by default, shown when clicking stars) -->
-            <div class="modal-review-section modal-options" id="modalReviewSection" style="display:none;">
+            <div class="modal-review-section modal-options" id="modalReviewSection" hidden>
                 <a href="https://open.spotify.com/show/4ZY12xj8WgAdOBHCcyFTaV" target="_blank" class="modal-option review">
                     <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
                     <span>Bewerten</span>
@@ -166,7 +166,7 @@
                         <span class="stat-label">Episoden</span>
                     </div>
                     <div class="stat-divider"></div>
-                    <div class="stat stat-clickable" id="statStars" role="button" tabindex="0" onclick="openReviewModal()">
+                    <div class="stat stat-clickable" id="statStars" role="button" tabindex="0">
                         <span class="stat-number">4.9 &#9733;</span>
                         <span class="stat-label">Sterne</span>
                     </div>
@@ -384,6 +384,6 @@
         </div>
     </footer>
 
-    <script src="script.js?v=17"></script>
+    <script src="script.js?v=18"></script>
 </body>
 </html>

@@ -2,14 +2,6 @@
 // DOPPELTGEMOPPELT - Website Scripts
 // ========================================
 
-const RSS_FEED_URL = 'https://anchor.fm/s/fe335b68/podcast/rss';
-const CORS_PROXIES = [
-    'https://api.allorigins.win/raw?url=',
-    'https://corsproxy.io/?',
-    'https://api.codetabs.com/v1/proxy?quest=',
-    'https://cors-anywhere.herokuapp.com/',
-    'https://thingproxy.freeboard.io/fetch/'
-];
 const EPISODES_TO_SHOW = 6;
 
 // Base URLs for platforms
@@ -177,8 +169,8 @@ function openModal(episodeTitle, episodeNum) {
     subtitleEl.textContent = 'Wähle eine Plattform:';
 
     // Show listen options, hide review options
-    listenSection.style.display = '';
-    reviewSection.style.display = 'none';
+    listenSection.hidden = false;
+    reviewSection.hidden = true;
 
     // Build links
     spotifyLink.href = SPOTIFY_SHOW_URL;
@@ -200,8 +192,8 @@ window.openReviewModal = function() {
     subtitleEl.textContent = 'W\u00e4hle eine Option:';
 
     // Hide listen options, show review options
-    listenSection.style.display = 'none';
-    reviewSection.style.display = '';
+    listenSection.hidden = true;
+    reviewSection.hidden = false;
 
     modal.classList.add('active');
     lockScroll(true);
@@ -214,7 +206,8 @@ function closeModal() {
 }
 
 // --- Episode Loader ---
-// Strategy: Load cached episodes.json first (instant), fallback to live RSS
+// episodes.json wird bei jedem Build aus dem RSS-Feed erzeugt (build.js, Deploy-Hook
+// per cron-job.org). Keine Fremd-Proxys mehr: fehlt die Datei, kommt der Spotify-Hinweis.
 async function loadEpisodes() {
     const grid = document.getElementById('episodesGrid');
     const countEl = document.getElementById('episodeCount');
@@ -222,25 +215,15 @@ async function loadEpisodes() {
     try {
         let episodeData = null;
 
-        // Try 1: Load pre-built episodes.json (instant, no CORS needed)
-        try {
-            const jsonResponse = await fetch('/episodes.json');
-            if (jsonResponse.ok) {
-                const data = await jsonResponse.json();
-                if (data.episodes && data.episodes.length > 0) {
-                    episodeData = data.episodes;
-                    const total = data.totalEpisodes || data.episodes.length;
-                    if (countEl) countEl.textContent = (total - 1) + '+';
-                    console.log(`Loaded ${data.episodes.length} episodes from cache (fetched: ${data.fetchedAt})`);
-                }
+        const jsonResponse = await fetch('/episodes.json');
+        if (jsonResponse.ok) {
+            const data = await jsonResponse.json();
+            if (data.episodes && data.episodes.length > 0) {
+                episodeData = data.episodes;
+                const total = data.totalEpisodes || data.episodes.length;
+                if (countEl) countEl.textContent = (total - 1) + '+';
+                console.log(`Loaded ${data.episodes.length} episodes from cache (fetched: ${data.fetchedAt})`);
             }
-        } catch (e) {
-            console.log('No cached episodes.json, falling back to live RSS...');
-        }
-
-        // Try 2: Fallback to live RSS via CORS proxy
-        if (!episodeData) {
-            episodeData = await fetchLiveRSS(countEl);
         }
 
         if (!episodeData || episodeData.length === 0) {
@@ -262,46 +245,6 @@ async function loadEpisodes() {
             </div>
         `;
     }
-}
-
-// Fetch live RSS as fallback
-async function fetchLiveRSS(countEl) {
-    let response;
-    for (const proxy of CORS_PROXIES) {
-        try {
-            const controller = new AbortController();
-            const timeout = setTimeout(() => controller.abort(), 8000);
-            response = await fetch(proxy + encodeURIComponent(RSS_FEED_URL), {
-                signal: controller.signal
-            });
-            clearTimeout(timeout);
-            if (response.ok) {
-                const text = await response.text();
-                if (text.includes('<item>')) {
-                    const parser = new DOMParser();
-                    const xml = parser.parseFromString(text, 'text/xml');
-                    const items = xml.querySelectorAll('item');
-                    const totalEpisodes = items.length;
-
-                    if (countEl) countEl.textContent = (totalEpisodes - 1) + '+';
-
-                    // Convert XML items to plain objects and sort
-                    const episodes = Array.from(items).map(item => ({
-                        title: item.querySelector('title')?.textContent || '',
-                        pubDate: item.querySelector('pubDate')?.textContent || '',
-                        description: item.querySelector('description')?.textContent || '',
-                        link: item.querySelector('link')?.textContent || ''
-                    })).sort((a, b) => new Date(b.pubDate) - new Date(a.pubDate));
-
-                    console.log(`Loaded ${episodes.length} episodes from live RSS`);
-                    return episodes;
-                }
-            }
-        } catch (e) {
-            continue;
-        }
-    }
-    return null;
 }
 
 // Render episode cards from data array
@@ -360,9 +303,10 @@ function renderEpisodes(grid, episodes) {
 // --- Helper Functions ---
 
 function stripHtml(html) {
-    const tmp = document.createElement('div');
-    tmp.innerHTML = html;
-    return tmp.textContent || tmp.innerText || '';
+    // DOMParser erzeugt ein inaktives Dokument: eingeschleuster Code (z.B. <img onerror>)
+    // läuft dort nicht, anders als bei innerHTML auf einem Element der Seite
+    const doc = new DOMParser().parseFromString(html, 'text/html');
+    return doc.body.textContent || '';
 }
 
 function escapeHtml(text) {

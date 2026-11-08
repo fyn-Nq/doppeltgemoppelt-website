@@ -1518,6 +1518,53 @@ a {
     color: var(--text-muted);
 }
 
+/* --- Impressum + Datenschutz (vorher Inline-Styles in den Seiten; die
+   Content-Security-Policy in _headers erlaubt nur Styles aus Dateien) --- */
+.legal-page { position: relative; z-index: 1; padding: 140px 24px 80px; max-width: 800px; margin: 0 auto; }
+.legal-page h1 { font-family: 'Poppins', sans-serif; font-size: 2.5rem; font-weight: 700; margin-bottom: 32px; letter-spacing: -1px; }
+.legal-page h2 { font-family: 'Poppins', sans-serif; font-size: 1.3rem; font-weight: 600; margin-top: 32px; margin-bottom: 12px; color: var(--primary-light); }
+.legal-page h3 { font-family: 'Poppins', sans-serif; font-size: 1.1rem; font-weight: 600; margin-top: 20px; margin-bottom: 8px; }
+.legal-page p { color: var(--text-muted); line-height: 1.8; margin-bottom: 16px; }
+.legal-page li { color: var(--text-muted); line-height: 1.8; margin-bottom: 12px; }
+.legal-page ul { padding-left: 24px; margin-bottom: 16px; }
+.legal-page a { color: var(--primary-light); }
+.legal-privacy p { margin-bottom: 12px; }
+.legal-back { display: inline-flex; align-items: center; gap: 8px; color: var(--primary-light); font-weight: 500; margin-bottom: 24px; font-size: 0.9rem; }
+.legal-back:hover { color: var(--text); }
+.placeholder-hint { background: rgba(196, 168, 106, 0.1); border: 1px dashed var(--accent); border-radius: 12px; padding: 16px 20px; color: var(--accent-light); font-size: 0.9rem; margin-bottom: 24px; }
+
+/* --- 404-Seite (404.html) --- */
+.notfound {
+    position: relative;
+    z-index: 1;
+    min-height: calc(100vh - 80px);
+    min-height: calc(100svh - 80px);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 60px 24px;
+}
+
+.notfound-title {
+    font-family: 'Poppins', sans-serif;
+    font-size: clamp(2rem, 6vw, 3.2rem);
+    font-weight: 700;
+    letter-spacing: -1px;
+    line-height: 1.15;
+    color: var(--primary-light);
+    margin-bottom: 16px;
+}
+
+.notfound-text {
+    max-width: 520px;
+    color: var(--text-muted);
+    font-size: 1.05rem;
+    line-height: 1.7;
+    margin-bottom: 32px;
+}
+
 /* --- Animations --- */
 @keyframes fadeInUp {
     from {
@@ -1699,6 +1746,11 @@ body:has(.modal-overlay.active) .bg-blobs {
     display: flex;
     flex-direction: column;
     gap: 12px;
+}
+
+/* Hören- bzw. Bewerten-Optionen werden per hidden-Attribut umgeschaltet (script.js) */
+.modal-options[hidden] {
+    display: none;
 }
 
 .modal-option {
