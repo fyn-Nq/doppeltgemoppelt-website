@@ -2262,7 +2262,8 @@ body:has(.modal-overlay.active) .bg-blobs {
 /* Jubiläums-Karte (zwischen Leiste und Hosts) */
 .section.jubilaeum {
     min-height: auto;
-    padding: 100px 0 0;
+    padding-top: 100px;
+    padding-bottom: 0;
 }
 
 .jubi-card {
@@ -2412,10 +2413,14 @@ body:has(.modal-overlay.active) .bg-blobs {
     color: var(--text-dim);
 }
 
-/* PC: Schild mittig über Release-Text + Badge auf der freien Wand */
+/* PC: Schild genau mittig über der Leiste (Episoden, Sterne, Instagram, Spotify).
+   Breite 0 + zentriert: das Schild ragt gleichmäßig nach links und rechts über und
+   macht die Gruppe nie breiter, auch auf großen Bildschirmen, wo es breiter als die Leiste ist */
 @media (min-width: 901px) {
     .hero-left-bottom .jubi-sign {
         align-self: center;
+        width: 0;
+        justify-content: center;
         margin-bottom: 1.2vh;
     }
 }
@@ -2426,11 +2431,23 @@ body:has(.modal-overlay.active) .bg-blobs {
         order: 0;
         font-size: clamp(1.7rem, 8vw, 2.3rem);
     }
+    /* Seitenabstand kommt von .section (wie bei den Hosts), damit die Karte gleich mittig sitzt */
     .section.jubilaeum {
-        padding: 60px 20px 0;
+        padding-top: 60px;
+        padding-bottom: 0;
     }
     .jubi-card {
         padding: 44px 22px 40px;
+    }
+    /* "Doppeltgemoppelt" passt auch auf schmalen Handys in die Karte, statt sie nach rechts
+       hinauszudrücken; nur im Notfall wird das Wort umbrochen */
+    .jubi-card .section-title {
+        font-size: clamp(1.25rem, calc((100vw - 112px) / 9.6), 2rem);
+        overflow-wrap: anywhere;
+    }
+    /* "Danke, dass ihr zuhört!" + Herz bleiben auch auf schmalen Handys in einer Zeile */
+    .jubi-thanks {
+        font-size: clamp(1rem, calc((100vw - 120px) / 12.2), 1.3rem);
     }
 }
 
