@@ -78,7 +78,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&family=Inter:wght@300;400;500;600&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="style.css?v=86">
+    <link rel="stylesheet" href="style.css?v=87">
 </head>
 <body>
     <!-- Animated Background -->
@@ -424,7 +424,13 @@
                 <div class="jubi-card">
                     <span class="section-tag">Jubil&auml;um</span>
                     <h2 class="section-title">2 Jahre Doppeltgemoppelt</h2>
-                    <p class="jubi-thanks">Danke, dass ihr zuh&ouml;rt!</p>
+                    <p class="jubi-thanks">
+                        <span class="jubi-thanks-line">
+                            <span class="jubi-thanks-text">Danke, dass ihr zuh&ouml;rt!</span>
+                            <svg class="jubi-heart" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7.4-4.5-9.5-9.2C.9 8.3 3 4.5 6.6 4.5c2.1 0 3.6 1.2 5.4 3.2 1.8-2 3.3-3.2 5.4-3.2 3.6 0 5.7 3.8 4.1 7.3C19.4 16.5 12 21 12 21z"/></svg>
+                            <svg class="jubi-swoosh" viewBox="0 0 300 16" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M4 11C50 4 96 14 150 8s104-4 146 1"/></svg>
+                        </span>
+                    </p>
                     <!-- Startwerte = Stand 1.12.2026; script.js aktualisiert sie aus episodes.json -->
                     <div class="jubi-stats">
                         <div class="jubi-stat">
@@ -440,20 +446,11 @@
                             <span class="jubi-label">jede Woche neu</span>
                         </div>
                     </div>
-                    <div class="jubi-first">
-                        <span class="section-tag">Wie alles begann</span>
-                        <p class="jubi-first-title">&bdquo;<span data-jubi="first-title">Scheitern im Alltag</span>&ldquo;</p>
-                        <p class="jubi-first-meta">Folge <span data-jubi="first-num">001</span> &middot; <span data-jubi="first-date">02. Dezember 2024</span></p>
-                        <a class="btn btn-primary" data-jubi="first-link" href="https://podcasters.spotify.com/pod/show/leonie-und-nica/episodes/Scheitern-im-Alltag-001-e2ro5e5" target="_blank" rel="noopener">
-                            Nochmal reinh&ouml;ren
-                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
-                        </a>
-                    </div>
                 </div>
             </div>
         </section>
     </template>
 
-    <script src="script.js?v=19"></script>
+    <script src="script.js?v=20"></script>
 </body>
 </html>

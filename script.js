@@ -336,6 +336,22 @@ function initJubilaeum() {
     hosts.before(cardTpl.content.cloneNode(true));
     document.title = '\u{1F389} 2 Jahre! ' + document.title;
     setTimeout(launchConfetti, 500);
+
+    // "Danke": Schwung malt sich, sobald die Zeile ins Bild kommt, danach schimmert der Text
+    const card = document.getElementById('jubilaeum');
+    const thanks = card && card.querySelector('.jubi-thanks');
+    if (!thanks) return;
+    if (!('IntersectionObserver' in window)) {
+        card.classList.add('is-drawn');
+        return;
+    }
+    const io = new IntersectionObserver((entries) => {
+        if (entries.some(e => e.isIntersecting)) {
+            card.classList.add('is-drawn');
+            io.disconnect();
+        }
+    }, { threshold: 0.9, rootMargin: '0px 0px -8% 0px' });
+    io.observe(thanks);
 }
 
 // Zahlen der Karte aus episodes.json (die Startwerte im Template bleiben, falls etwas fehlt)
@@ -354,13 +370,7 @@ function fillJubilaeum(data) {
         .sort((a, b) => new Date(a.pubDate) - new Date(b.pubDate))[0];
     if (!first) return;
     const date = new Date(first.pubDate);
-    const numMatch = (first.title || '').match(/(\d{2,3})$/);
     set('since', `${String(date.getDate()).padStart(2, '0')}.${String(date.getMonth() + 1).padStart(2, '0')}.${date.getFullYear()}`);
-    set('first-title', (first.title || '').replace(/\s*\d{2,3}$/, ''));
-    set('first-num', numMatch ? numMatch[1] : '');
-    set('first-date', formatDate(first.pubDate));
-    const link = card.querySelector('[data-jubi="first-link"]');
-    if (link && /^https:\/\//.test(first.link || '')) link.href = first.link;
 }
 
 // Einmal Konfetti in den Farben der Seite; räumt sich selbst wieder weg
