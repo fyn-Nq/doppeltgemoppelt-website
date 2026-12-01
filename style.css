@@ -2136,3 +2136,256 @@ body:has(.modal-overlay.active) .bg-blobs {
         gap: 6px;
     }
 }
+
+/* ========================================
+   2-JAHRE-JUBILÄUM — nur am 2.12.2026 sichtbar (script.js setzt die
+   <template>s aus index.html ein). Nach dem Jubiläum kann dieser Block
+   zusammen mit den Templates und dem Jubiläums-Teil in script.js weg.
+   ======================================== */
+
+/* Tröten: --blow 0 = eingerollt, 1 = ausgerollt (animiert über @property) */
+@property --blow {
+    syntax: '<number>';
+    inherits: true;
+    initial-value: 0;
+}
+
+.jubi-sign {
+    display: flex;
+    align-items: center;
+    gap: 0.35em;
+    font-size: clamp(2rem, 3.2vw, 3.4rem);
+}
+
+/* "2 Jahre" im Weinrot von "Der Podcast"; heller Schimmer hebt es auf Foto und Hintergrund ab */
+.jubi-text {
+    font-family: 'Poppins', sans-serif;
+    font-weight: 700;
+    line-height: 1;
+    letter-spacing: 0.02em;
+    white-space: nowrap;
+    color: var(--primary-light);
+    text-shadow: 0 1px 12px rgba(255, 255, 255, 0.6);
+}
+
+/* Partytröte zeigt nach rechts (Mundstück links); die linke wird gespiegelt */
+.troete {
+    --blow: 0;
+    width: 2.6em;
+    height: auto;
+    flex-shrink: 0;
+    overflow: visible;
+    animation: troet 0.9s ease-in-out 0.4s 3, troet-later 8s ease-in-out 3.5s infinite;
+}
+
+/* leicht nach oben geneigt → die Tröten blasen über die Wand */
+.troete-left {
+    transform: scaleX(-1) rotate(-22deg);
+}
+
+.troete-right {
+    transform: rotate(-22deg);
+}
+
+.troete-blow {
+    transform-box: view-box;
+    transform-origin: 14px 24px;
+    transform: scaleX(var(--blow));
+}
+
+.troete-curl {
+    opacity: calc(1 - var(--blow));
+}
+
+.troete-sound {
+    opacity: clamp(0, (var(--blow) - 0.85) * 6, 1);
+}
+
+.troete-tube { fill: #8E1A1A; }
+.troete-mouth { fill: #E0B13C; }
+.troete-stripes { stroke: #F3C84B; stroke-width: 3; }
+.troete-fringe { stroke: #F3C84B; stroke-width: 2.5; stroke-linecap: round; }
+.troete-curl-tube { fill: none; stroke: #8E1A1A; stroke-width: 4.5; stroke-linecap: round; }
+.troete-curl-stripe { fill: none; stroke: #F3C84B; stroke-width: 1.2; stroke-dasharray: 3 3; }
+.troete-sound path { fill: none; stroke: var(--primary-light); stroke-width: 2.5; stroke-linecap: round; }
+
+/* 3x tröten beim Laden, danach alle 8 Sekunden einmal */
+@keyframes troet {
+    0%, 100% { --blow: 0; }
+    30% { --blow: 1.08; }
+    40%, 72% { --blow: 1; }
+}
+
+@keyframes troet-later {
+    0%, 14%, 100% { --blow: 0; }
+    4% { --blow: 1.08; }
+    6%, 10% { --blow: 1; }
+}
+
+/* Konfetti (Teile werden von script.js erzeugt und nach ~5 s entfernt) */
+.jubi-confetti {
+    position: fixed;
+    inset: 0;
+    z-index: 1500;
+    overflow: hidden;
+    pointer-events: none;
+}
+
+.jubi-confetti i {
+    position: absolute;
+    top: -16px;
+    left: var(--x);
+    width: 8px;
+    height: 14px;
+    border-radius: 2px;
+    opacity: 0;
+    animation: jubiFall var(--dur) cubic-bezier(0.25, 0.6, 0.4, 1) var(--delay) forwards;
+}
+
+.jubi-confetti i:nth-child(3n) {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+}
+
+.jubi-confetti i:nth-child(4n) {
+    width: 6px;
+    height: 16px;
+}
+
+@keyframes jubiFall {
+    0% { opacity: 1; transform: translate3d(0, 0, 0) rotate(0deg); }
+    85% { opacity: 1; }
+    100% { opacity: 0; transform: translate3d(var(--drift), 105vh, 0) rotate(var(--spin)); }
+}
+
+/* Jubiläums-Karte (zwischen Leiste und Hosts) */
+.section.jubilaeum {
+    min-height: auto;
+    padding: 100px 0 0;
+}
+
+.jubi-card {
+    position: relative;
+    max-width: 860px;
+    margin: 0 auto;
+    padding: 56px 48px 52px;
+    text-align: center;
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-glow);
+    overflow: hidden;
+}
+
+.jubi-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 6px;
+    background: var(--primary-light);
+}
+
+.jubi-card .section-title {
+    margin-bottom: 8px;
+}
+
+.jubi-thanks {
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: clamp(1.2rem, 2vw, 1.6rem);
+    font-weight: 700;
+    color: var(--primary-light);
+    margin-bottom: 36px;
+}
+
+.jubi-stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+    margin-bottom: 40px;
+}
+
+.jubi-stat {
+    padding: 20px 12px;
+    border-radius: var(--radius);
+    background: rgba(100, 13, 13, 0.05);
+}
+
+.jubi-num {
+    display: block;
+    font-family: 'Poppins', sans-serif;
+    font-size: clamp(1.4rem, 2.6vw, 2.1rem);
+    font-weight: 700;
+    line-height: 1.1;
+    color: var(--primary-light);
+}
+
+.jubi-label {
+    display: block;
+    margin-top: 6px;
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: var(--text-dim);
+}
+
+.jubi-first {
+    padding-top: 32px;
+    border-top: 1px solid var(--border);
+}
+
+.jubi-first-title {
+    font-family: 'Poppins', sans-serif;
+    font-size: clamp(1.2rem, 2.2vw, 1.5rem);
+    font-weight: 600;
+    margin-bottom: 4px;
+}
+
+.jubi-first-meta {
+    color: var(--text-muted);
+    font-size: 0.9rem;
+    margin-bottom: 24px;
+}
+
+/* PC: Schild mittig über Release-Text + Badge auf der freien Wand */
+@media (min-width: 901px) {
+    .hero-left-bottom .jubi-sign {
+        align-self: center;
+        margin-bottom: 1.2vh;
+    }
+}
+
+/* Handy: Schild über den Stats im freien Platz unter dem Foto */
+@media (max-width: 900px) {
+    .hero-left-bottom .jubi-sign {
+        order: 0;
+        font-size: clamp(1.7rem, 8vw, 2.3rem);
+    }
+    .section.jubilaeum {
+        padding: 60px 20px 0;
+    }
+    .jubi-card {
+        padding: 44px 22px 40px;
+    }
+}
+
+@media (max-width: 600px) {
+    .jubi-stats {
+        grid-template-columns: 1fr;
+        gap: 10px;
+    }
+    .jubi-stat {
+        padding: 14px 12px;
+    }
+}
+
+/* Weniger Bewegung gewünscht: Tröten bleiben ausgerollt, kein Konfetti (script.js) */
+@media (prefers-reduced-motion: reduce) {
+    .troete {
+        animation: none;
+        --blow: 1;
+    }
+}

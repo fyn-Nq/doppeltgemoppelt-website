@@ -8,7 +8,14 @@ const EPISODES_TO_SHOW = 6;
 const SPOTIFY_SHOW_URL = 'https://open.spotify.com/show/4ZY12xj8WgAdOBHCcyFTaV';
 const H2_RADIO_BASE = 'https://www.h2radio.de';
 
+// 2-Jahre-Jubiläum: läuft nur an diesem Tag (deutsche Zeit), danach automatisch aus
+const JUBILAEUM_DATE = '2026-12-02';
+let jubilaeumActive = false;
+
 document.addEventListener('DOMContentLoaded', () => {
+    // --- Jubiläum (vor den Episoden, damit die Karte deren Zahlen bekommt) ---
+    initJubilaeum();
+
     // --- Load Episodes from RSS ---
     loadEpisodes();
 
@@ -223,6 +230,7 @@ async function loadEpisodes() {
                 const total = data.totalEpisodes || data.episodes.length;
                 if (countEl) countEl.textContent = (total - 1) + '+';
                 console.log(`Loaded ${data.episodes.length} episodes from cache (fetched: ${data.fetchedAt})`);
+                if (jubilaeumActive) fillJubilaeum(data);
             }
         }
 
@@ -298,6 +306,82 @@ function renderEpisodes(grid, episodes) {
 
     initScrollReveal();
     initEpisodeTilt();
+}
+
+// --- 2-Jahre-Jubiläum ---
+// Datum immer in deutscher Zeit prüfen, egal wo der Besucher ist oder wie seine Uhr steht
+function isJubilaeumToday() {
+    try {
+        const parts = new Intl.DateTimeFormat('en-US', {
+            timeZone: 'Europe/Berlin', year: 'numeric', month: '2-digit', day: '2-digit'
+        }).formatToParts(new Date());
+        const get = (type) => parts.find(p => p.type === type).value;
+        return `${get('year')}-${get('month')}-${get('day')}` === JUBILAEUM_DATE;
+    } catch (e) {
+        return false;
+    }
+}
+
+// Setzt "2 Jahre"-Schild + Tröten (Startseite) und die Jubiläums-Karte (vor den Hosts) ein
+function initJubilaeum() {
+    if (!isJubilaeumToday()) return;
+    const signTpl = document.getElementById('jubilaeumSign');
+    const cardTpl = document.getElementById('jubilaeumCard');
+    const heroGroup = document.querySelector('.hero-left-bottom');
+    const hosts = document.getElementById('hosts');
+    if (!signTpl || !cardTpl || !heroGroup || !hosts) return;
+
+    jubilaeumActive = true;
+    heroGroup.prepend(signTpl.content.cloneNode(true));
+    hosts.before(cardTpl.content.cloneNode(true));
+    document.title = '\u{1F389} 2 Jahre! ' + document.title;
+    setTimeout(launchConfetti, 500);
+}
+
+// Zahlen der Karte aus episodes.json (die Startwerte im Template bleiben, falls etwas fehlt)
+function fillJubilaeum(data) {
+    const card = document.getElementById('jubilaeum');
+    if (!card || !Array.isArray(data.episodes)) return;
+    const set = (key, text) => {
+        const el = card.querySelector(`[data-jubi="${key}"]`);
+        if (el && text) el.textContent = text;
+    };
+
+    set('count', String(data.totalEpisodes || data.episodes.length));
+
+    const first = data.episodes
+        .filter(ep => !isNaN(new Date(ep.pubDate)))
+        .sort((a, b) => new Date(a.pubDate) - new Date(b.pubDate))[0];
+    if (!first) return;
+    const date = new Date(first.pubDate);
+    const numMatch = (first.title || '').match(/(\d{2,3})$/);
+    set('since', `${String(date.getDate()).padStart(2, '0')}.${String(date.getMonth() + 1).padStart(2, '0')}.${date.getFullYear()}`);
+    set('first-title', (first.title || '').replace(/\s*\d{2,3}$/, ''));
+    set('first-num', numMatch ? numMatch[1] : '');
+    set('first-date', formatDate(first.pubDate));
+    const link = card.querySelector('[data-jubi="first-link"]');
+    if (link && /^https:\/\//.test(first.link || '')) link.href = first.link;
+}
+
+// Einmal Konfetti in den Farben der Seite; räumt sich selbst wieder weg
+function launchConfetti() {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const colors = ['#640D0D', '#B0524A', '#E6BFB7', '#C4972E', '#FCFFA1', '#E8333B'];
+    const box = document.createElement('div');
+    box.className = 'jubi-confetti';
+    box.setAttribute('aria-hidden', 'true');
+    for (let i = 0; i < 90; i++) {
+        const piece = document.createElement('i');
+        piece.style.setProperty('--x', `${Math.random() * 100}vw`);
+        piece.style.setProperty('--drift', `${(Math.random() - 0.5) * 30}vw`);
+        piece.style.setProperty('--spin', `${Math.round((Math.random() * 2 - 1) * 720)}deg`);
+        piece.style.setProperty('--dur', `${(2.4 + Math.random() * 1.8).toFixed(2)}s`);
+        piece.style.setProperty('--delay', `${(Math.random() * 0.8).toFixed(2)}s`);
+        piece.style.background = colors[i % colors.length];
+        box.appendChild(piece);
+    }
+    document.body.appendChild(box);
+    setTimeout(() => box.remove(), 5500);
 }
 
 // --- Helper Functions ---
